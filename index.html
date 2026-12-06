@@ -1,0 +1,248 @@
+<!doctype html>
+<!-- v1.0.0 | 6 dec 2026 -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cybercrimeinfo Quiz - Week 49-2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;700&display=swap');
+:root{--bg:#0a0e17;--surface:#111827;--hover:#1a2234;--border:#1e293b;--accent:#f59e0b;--good:#10b981;--bad:#ef4444;--text:#e2e8f0;--dim:#94a3b8;--muted:#64748b}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font-family:Outfit,sans-serif;line-height:1.6;min-height:100vh}.container{margin:auto;max-width:800px;padding:2rem 1.5rem}header{text-align:center;border-bottom:1px solid var(--border);margin-bottom:2rem;padding-bottom:2rem}.badge{display:inline-block;background:#f59e0b18;border:1px solid #f59e0b55;border-radius:99px;color:var(--accent);font:700 .75rem 'JetBrains Mono';letter-spacing:.05em;margin-bottom:1rem;padding:.35rem 1rem;text-transform:uppercase}h1{color:var(--accent);font-size:2rem}header p{color:var(--dim);margin-top:.45rem}.progress{background:var(--border);border-radius:3px;height:5px;margin-bottom:1.25rem;overflow:hidden}.progress span{background:var(--accent);display:block;height:100%;transition:width .3s;width:0}.score{text-align:center;color:var(--muted);font:.85rem 'JetBrains Mono';margin-bottom:1.5rem}.score b{color:var(--accent)}.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:1.25rem;padding:1.7rem}.card.good{border-color:var(--good)}.card.bad{border-color:var(--bad)}.number{color:var(--muted);font:.7rem 'JetBrains Mono';letter-spacing:.1em;text-transform:uppercase}.question{font-size:1.08rem;font-weight:600;margin:.65rem 0 1.2rem}.options{display:grid;gap:.6rem}.option{width:100%;text-align:left;font:inherit;align-items:center;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);cursor:pointer;display:flex;gap:.8rem;padding:.8rem 1rem}.option:hover:not(.disabled){background:var(--hover);border-color:var(--accent)}.letter{flex-shrink:0;align-items:center;border:1px solid var(--border);border-radius:4px;color:var(--text);display:flex;font:700 .75rem 'JetBrains Mono';height:24px;justify-content:center;width:24px}.option:focus-visible,.restart:focus-visible{outline:3px solid #7dd3fc;outline-offset:3px}.option.disabled{cursor:default;opacity:.62}.option.correct,.option.wrong{opacity:1}.option.correct{background:#10b98116;border-color:var(--good)}.option.correct .letter{background:var(--good);color:var(--bg)}.option.wrong{background:#ef444416;border-color:var(--bad)}.option.wrong .letter{background:var(--bad);color:var(--bg)}.feedback{border-radius:8px;display:none;font-size:.9rem;margin-top:1rem;padding:.8rem 1rem}.feedback.show{display:block}.feedback.good{background:#10b98116;color:var(--good)}.feedback.bad{background:#ef444416;color:var(--bad)}.results{background:var(--surface);border:1px solid var(--accent);border-radius:12px;display:none;padding:2.5rem 2rem;text-align:center}.results.show{display:block}.final{color:var(--accent);font:700 3rem 'JetBrains Mono';margin:1rem}.restart{background:var(--accent);border:0;border-radius:8px;color:var(--bg);cursor:pointer;font:600 1rem Outfit;padding:.8rem 1.8rem;margin-top:1.25rem}footer{border-top:1px solid var(--border);color:var(--muted);font-size:.8rem;margin-top:2rem;padding:2rem 0;text-align:center}footer a{color:var(--accent)}@media(max-width:600px){.container{padding:1rem}.card{padding:1.2rem}h1{font-size:1.55rem}}
+</style>
+</head>
+<body><main class="container">
+<header><div class="badge">Week 49 &bull; 2026</div><h1>Cybercrime Quiz</h1><p>Weekoverzicht van 28 november tot en met 4 december 2026</p><p>Cadeaukaarten die niet meer werken, een datalek via de software van Vlaamse recyclageparken en een gebruikersnaam die bots opvallend vaak proberen. Wat weet jij nog van het cybercrimenieuws van deze week? Test je kennis in twintig vragen, met uitleg na elk antwoord.</p></header>
+<div class="progress" role="progressbar" aria-label="Beantwoorde vragen" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><span id="progress"></span></div><div class="score">Score: <b id="score">0</b> / <b id="answered">0</b></div><section id="quiz"></section>
+<section class="results" id="results"><h2>Quiz voltooid!</h2><div class="final" id="final"></div><p id="message"></p><button class="restart" onclick="restartQuiz()">Opnieuw spelen</button></section>
+</main><footer>Cybercrimeinfo Quiz WK49-2026 &bull; <a href="https://www.ccinfo.nl">ccinfo.nl</a> &bull; 6 december 2026</footer>
+<script>
+const questions=[
+  {
+    "q": "Bij welk bedrijf, dat cadeaukaarten verwerkt van onder meer VVV, bol, Albert Heijn en HEMA, werd op 2 december een cybersecurityincident ontdekt?",
+    "options": [
+      "Adyen",
+      "Worldline",
+      "Intersolve",
+      "Buckaroo"
+    ],
+    "correct": 2,
+    "explanation": "Intersolve haalde zijn platform rond 22.00 uur uit voorzorg offline. Zolang het platform offline is, kunnen die cadeaukaarten niet worden verkocht of ingewisseld. Intersolve onderzoekt met externe specialisten of persoonsgegevens zijn geraakt."
+  },
+  {
+    "q": "HEMA waarschuwde klanten voor een datalek bij een externe leverancier. Wat doet die leverancier, Bazaarvoice, voor HEMA?",
+    "options": [
+      "De productreviews",
+      "De betalingen",
+      "De bezorging van pakketten",
+      "De klantenservicechat"
+    ],
+    "correct": 0,
+    "explanation": "Mogelijk zijn naam, e-mailadres, woonplaats, besteldatum, ordernummer, bedrag en een deel van het IP-adres gelekt, maar geen wachtwoorden of betaalgegevens. Klanten hoeven volgens HEMA zelf niets te doen. Bij twijfel adviseert HEMA niet op een link te klikken, niets in te vullen en zelf contact op te nemen."
+  },
+  {
+    "q": "Havenbedrijf Rotterdam onderzoekt een cyberincident. Welke gegevens zijn daarbij ingezien?",
+    "options": [
+      "Gegevens van klanten",
+      "Namen en functies van medewerkers",
+      "Wachtwoorden van medewerkers",
+      "Gegevens van leveranciers"
+    ],
+    "correct": 1,
+    "explanation": "Het gaat om namen, functies, zakelijke telefoonnummers en e-mailadressen van medewerkers. Er zijn geen aanwijzingen dat gegevens van klanten of leveranciers zijn ingezien, en het incident had geen gevolgen voor de afwikkeling van het scheepvaartverkeer."
+  },
+  {
+    "q": "De Belgische privacyorganisatie Ministry of Privacy bereidt een class action voor na de diefstal van persoonsgegevens via de software van Vlaamse recyclageparken. Welke naam geeft zij aan de zaak?",
+    "options": [
+      "Recyclagegate",
+      "Afvalgate",
+      "Containerleak",
+      "Containergate"
+    ],
+    "correct": 3,
+    "explanation": "Volgens Ministry of Privacy gaat het om gegevens van 1,2 miljoen Belgen, zoals naam, geboortedatum, woonplaats en rijksregisternummer. De organisatie verwacht in de komende maanden en jaren valse e-mails en brieven. Wie wil deelnemen, kan zich vrijblijvend aanmelden op haar website."
+  },
+  {
+    "q": "Aanvallers misbruiken het kritieke lek CVE-2026-125812 in de cacheplugin WP Rocket voor WordPress. Naar welke versie moet je minimaal bijwerken?",
+    "options": [
+      "3.19.0",
+      "3.24.2",
+      "3.22.5",
+      "4.0.1"
+    ],
+    "correct": 1,
+    "explanation": "Wie niet meteen kan updaten, zet volgens Patchstack beide getroffen functies uit. Een update verwijdert geen bestanden die een aanvaller al heeft geplaatst. Controleer daarom ook de mappen van WordPress op onverwachte PHP bestanden."
+  },
+  {
+    "q": "Orca Security gaf het lek CVE-2026-124827 in het webframework Django een eigen naam. Welke?",
+    "options": [
+      "DjangoBleed",
+      "GeoShell",
+      "RasterRCE",
+      "Django4Shell"
+    ],
+    "correct": 3,
+    "explanation": "Het lek zit in het onderdeel RasterField van GeoDjango, en er zijn openbare details van een bewijs van concept. Het is een onvolledige reparatie van een eerder lek, dat zelf ook al een onvolledige reparatie was. Werk Django bij naar 6.1.4, 6.0.11 of 5.2.20."
+  },
+  {
+    "q": "Google dichtte met een nieuwe update van Chrome 158 een kritiek lek in de verwerking van SVG. Met hulp van welk AI model vond de melder dat lek, volgens Google?",
+    "options": [
+      "Claude",
+      "Gemini",
+      "Copilot",
+      "Llama"
+    ],
+    "correct": 0,
+    "explanation": "Het lek staat op naam van Vlad Stolyarov van Anthropic, volgens Google geholpen door Claude. De update brengt Chrome naar versie 158.0.8127.107 of 158.0.8127.108 en bevat 229 beveiligingsfixes, waarvan een deel kritiek. Werk Chrome bij, zodat je minstens versie 158.0.8127.107 hebt."
+  },
+  {
+    "q": "watchTowr zag een dag na publicatie al pogingen om het kritieke lek CVE-2026-136858 te misbruiken. In welk product zit dat lek?",
+    "options": [
+      "Jenkins",
+      "GitLab",
+      "JetBrains TeamCity",
+      "Atlassian Bamboo"
+    ],
+    "correct": 2,
+    "explanation": "Een aanvaller kan zich voordoen als een vertrouwde build agent van TeamCity On-Premises. Patch naar 2026.1.7, 2026.2.3 of 2026.3, pak eerst servers aan die vanaf internet bereikbaar zijn en vervang de inloggegevens van mogelijk getroffen builds."
+  },
+  {
+    "q": "Comparitech telde in november een recordaantal van 1122 geclaimde ransomwareaanvallen. Welke groep eiste de meeste aanvallen op?",
+    "options": [
+      "N0n",
+      "The Gentlemen",
+      "INC Ransom",
+      "Qilin"
+    ],
+    "correct": 0,
+    "explanation": "N0n eiste er 124 op en werd pas in september voor het eerst opgemerkt. Het gaat om claims van de groepen zelf. Slechts 74 van alle geclaimde aanvallen in november zijn door de getroffen organisaties bevestigd."
+  },
+  {
+    "q": "Have I Been Pwned nam op 2 december ruim zevenhonderdduizend mailadressen op uit de gelekte database van een crimineel forum. Van welk forum?",
+    "options": [
+      "Nulled",
+      "Exploit.in",
+      "Dread",
+      "BreachForums"
+    ],
+    "correct": 3,
+    "explanation": "Het gaat om adressen van geregistreerde gebruikers en van mensen wier gegevens in berichten op het forum voorkwamen. Een adres in de set betekent dus niet dat de eigenaar lid was. HIBP adviseert wie erin staat het betrokken wachtwoord te wijzigen op elk account waar het werd gebruikt en waar mogelijk tweestapsverificatie in te schakelen."
+  },
+  {
+    "q": "Bots proberen via SSH in te loggen op accounts die handleidingen voor AI agenten op Linux servers aanraden. Welke gebruikersnaam stond volgens het SANS Internet Storm Center op plaats 20, met 1,4 miljoen pogingen in 2026?",
+    "options": [
+      "agent",
+      "ollama",
+      "claude",
+      "assistant"
+    ],
+    "correct": 2,
+    "explanation": "Handleidingen voor AI agenten op Linux servers raden die naam vaak aan voor een eigen account van de agent. Ook openclaw staat in de lijst, op plaats 84 met 445.000 pogingen."
+  },
+  {
+    "q": "Unit 42 ontdekte Neural Override, een trojan in Python met kunstmatige intelligentie en een module voor SCADA systemen. Via welke berichtendienst wordt die malware aangestuurd?",
+    "options": [
+      "Discord",
+      "Telegram",
+      "Signal",
+      "Slack"
+    ],
+    "correct": 1,
+    "explanation": "De malware gebruikt taalmodellen via de API van OpenRouter. De code om echt met industriële systemen te communiceren ontbreekt nog, maar het aantal functies groeide in minder dan 24 uur van 19 naar 61."
+  },
+  {
+    "q": "De groep CyberAv3ngers grijpt in op veiligheidssystemen van industriële installaties. In welk land draaide volgens Unit 42 een cluster van hun commandoservers, bij de hoster WorldStream?",
+    "options": [
+      "Duitsland",
+      "Nederland",
+      "Roemenië",
+      "Zwitserland"
+    ],
+    "correct": 1,
+    "explanation": "De groep richt zich op organisaties voor water, afvalwater en energie in de Verenigde Staten en het Verenigd Koninkrijk. Unit 42 raadt aan systemen voor operationele technologie niet rechtstreeks aan internet te koppelen en toegang op afstand met MFA te beveiligen."
+  },
+  {
+    "q": "Kaspersky onderzocht spionage met de achterdeur EAGERBEE op tientallen systemen in Rusland en Wit-Rusland en vond een niet eerder beschreven plugin met meer dan 50 opdrachten. Hoe heet die plugin?",
+    "options": [
+      "HiveMind",
+      "SwarmLink",
+      "NestGate",
+      "QueenBee"
+    ],
+    "correct": 0,
+    "explanation": "Volgens Kaspersky gebruiken meerdere Chinees sprekende groepen EAGERBEE voor cyberspionage, en wordt HiveMind sinds minstens juli 2024 bij aanvallen ingezet. Kaspersky koppelt het gebruik aan de groep CoughingDown, maar noemt de overlap te beperkt om de hele campagne HelloNet aan die groep toe te schrijven."
+  },
+  {
+    "q": "Group-IB koppelt open mappen met spionagegereedschap aan de aanvallersgroep Patchwork. Aan welk land koppelt Group-IB die groep?",
+    "options": [
+      "Iran",
+      "Noord-Korea",
+      "Vietnam",
+      "India"
+    ],
+    "correct": 3,
+    "explanation": "De campagnes richtten zich vooral op overheidsorganisaties, telecombedrijven en internetproviders in Pakistan. Een RAR archief met een wachtwoord en een snelkoppelingsbestand installeerde uiteindelijk de achterdeur BADNEWS."
+  },
+  {
+    "q": "Een medewerker van de Koninklijke Marechaussee kreeg zes maanden cel voor diefstal van cryptovaluta. Hoe kwam hij aan de crypto van het slachtoffer?",
+    "options": [
+      "Met een gestolen hardwarewallet uit een inbeslagname",
+      "Via een phishingmail aan het slachtoffer",
+      "Met herstelcodes uit een politiemutatie",
+      "Met een simswap op zijn telefoonnummer"
+    ],
+    "correct": 2,
+    "explanation": "De politie had de herstelcodes bij een controle in 2023 in een mutatie opgenomen. De man maakte daarmee cryptovaluta ter waarde van 6.230,01 euro over naar zijn eigen account en is ontslagen bij Defensie."
+  },
+  {
+    "q": "Het OM eist 8 jaar cel en de ontneming van ruim 11 miljoen euro tegen een 43-jarige man uit Eindhoven. Hoeveel kilo cocaïne heeft hij volgens het OM tussen juni 2020 en 2021 verkocht of in bezit gehad?",
+    "options": [
+      "95 kilo",
+      "260 kilo",
+      "2.150 kilo",
+      "809 kilo"
+    ],
+    "correct": 3,
+    "explanation": "Veel bewijs in de zaak komt uit ontsleutelde berichten van Sky ECC, het gekraakte platform voor cryptocommunicatie. Het onderzoek naar ondermijning heette Unakiet. De verdachte ontkent de feiten en moet voor de rechtbank verschijnen."
+  },
+  {
+    "q": "Politie Oost-Brabant en PVO startten een campagne om ondernemers te waarschuwen dat hun digitale sleutel vaak al online ligt. In welke stad kon je je bij de aftrap laten phishen in een Phishkraam?",
+    "options": [
+      "'s-Hertogenbosch",
+      "Eindhoven",
+      "Helmond",
+      "Oss"
+    ],
+    "correct": 0,
+    "explanation": "Volgens de politie zijn juist kleine bedrijven, zzp'ers, winkeliers en horecaondernemers aantrekkelijk voor criminelen, omdat beveiliging door de dagelijkse drukte soms minder aandacht krijgt. Een cybercrimineel hoeft niet altijd in te breken, want openbare bedrijfsinformatie, gelekte gegevens of zwakke wachtwoorden zijn vaak al genoeg voor misbruik."
+  },
+  {
+    "q": "Welk land kondigde aan het betalen van losgeld bij ransomware te verbieden voor de publieke en vitale sector, zoals ziekenhuizen, scholen en gemeenten?",
+    "options": [
+      "Australië",
+      "Verenigd Koninkrijk",
+      "Duitsland",
+      "Canada"
+    ],
+    "correct": 1,
+    "explanation": "Er komt ook een meldplicht voor ransomware voor middelgrote en grote ondernemingen. De plannen komen in het National Cyber Action Plan. Een datum waarop het verbod ingaat, is nog niet bekend."
+  },
+  {
+    "q": "De Algemene Rekenkamer onderzocht 23 overheidsregisters, zoals die van het Kadaster, de RDW en het UWV. Hoeveel daarvan hebben een actuele en formeel vastgestelde risicoanalyse?",
+    "options": [
+      "9",
+      "14",
+      "4",
+      "19"
+    ],
+    "correct": 2,
+    "explanation": "De Rekenkamer wijst op toenemende aanvallen door staten en andere actoren. Ze roept ministers op crises te oefenen en de risico's van leveranciers te beheersen."
+  }
+];questions.forEach(question=>{Object.freeze(question.options);Object.freeze(question)});Object.freeze(questions);
+let score=0,answered=0;const letters=['A','B','C','D'];
+function render(){const root=document.getElementById('quiz');root.innerHTML='';score=0;answered=0;update();questions.forEach((q,i)=>{const card=document.createElement('article');card.className='card';card.id='q'+i;card.innerHTML='<div class="number">Vraag '+(i+1)+' van '+questions.length+'</div><div class="question">'+q.q+'</div><div class="options">'+q.options.map((o,j)=>'<button class="option" id="q'+i+'o'+j+'" onclick="answer('+i+','+j+')"><span class="letter">'+letters[j]+'</span><span>'+o+'</span></button>').join('')+'</div><div class="feedback" aria-live="polite" id="fb'+i+'"></div>';root.appendChild(card)})}
+function answer(i,j){const q=questions[i],card=document.getElementById('q'+i);if(card.dataset.done)return;card.dataset.done='1';answered++;const ok=j===q.correct;if(ok)score++;q.options.forEach((_,k)=>{const el=document.getElementById('q'+i+'o'+k);el.classList.add('disabled');el.disabled=true;if(k===q.correct)el.classList.add('correct');if(k===j&&!ok)el.classList.add('wrong')});card.classList.add(ok?'good':'bad');const fb=document.getElementById('fb'+i);fb.className='feedback show '+(ok?'good':'bad');fb.textContent=(ok?'✓ Goed! ':'✗ Fout. ')+q.explanation;update();if(answered===questions.length)setTimeout(showResults,500)}
+function update(){document.getElementById('score').textContent=score;document.getElementById('answered').textContent=answered;document.querySelector('[role=progressbar]').setAttribute('aria-valuenow',answered);document.getElementById('progress').style.width=(answered/questions.length*100)+'%'}
+function showResults(){const r=document.getElementById('results');r.classList.add('show');document.getElementById('final').textContent=score+' / '+questions.length;document.getElementById('message').textContent=score===20?'Perfect, alle vragen goed!':score>=16?'Uitstekend, je bent goed op de hoogte.':score>=12?'Goed gedaan, veel onderwerpen zijn bekend.':'Lees de weekoverzichten nog eens terug en probeer opnieuw.';r.scrollIntoView({behavior:'smooth'})}
+function restartQuiz(){document.getElementById('results').classList.remove('show');render();scrollTo({top:0,behavior:'smooth'})}render();
+</script></body></html>
